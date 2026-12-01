@@ -1,47 +1,75 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>在庫管理システム - 出庫</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>出庫 | Smart Stock</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
-<body>
-    <header>
-        <div class="header-content">
-            <div class="logo"><a href="index.html">Smart Stock</a>
-                <div class="logo-underline"></div>
-            </div>
+<body data-page="use">
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">S</span>Smart Stock</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="index.html" data-page="index">在庫一覧</a>
+        <a href="add.html" data-page="add">入庫</a>
+        <a href="use.html" data-page="use">出庫</a>
+        <a href="history.html" data-page="history">履歴</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>出庫</h1>
+        <p class="lead">現場で使った機器を在庫から差し引きます。在庫数を超える出庫はできません。</p>
+      </div>
+    </div>
+
+    <form class="card form" id="entry-form" autocomplete="off" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="date">出庫日<span class="req">必須</span></label>
+          <input type="date" id="date" name="date" required>
         </div>
-        <nav class="header-btn">
-            <a href="add.html">入庫</a>
-            <a href="use.html">出庫</a>
-        </nav>
-    </header>
-
-    <form action="use-post.html" method="POST">
-        <label for="date">出庫日付</label>
-        <input type="date" id="date" name="date" required>
-
-        <label for="customer_name">使用客先名</label>
-        <input type="text" id="customer_name" name="customer_name" required>
-
-        <label for="manufacture_name">メーカー名</label>
-        <input type="text" id="manufacture_name" name="manufacture_name" required>
-
-        <label for="model_number">型番名</label>
-        <input type="text" id="model_number" name="model_number" required>
-
-        <label for="equipment_name">使用機器名</label>
-        <input type="text" id="equipment_name" name="equipment_name" required>
-
-        <label for="quantity">使用個数</label>
-        <input type="number" id="quantity" name="quantity" required>
-
-        <label for="entered_person">入力者</label>
-        <input type="text" id="entered_person" name="entered_person" required>
-
-        <button type="submit" class="btn_05">登録</button>
+        <div class="field">
+          <label for="customer">使用客先名<span class="req">必須</span></label>
+          <input type="text" id="customer" name="customer" list="dl-customer" required>
+        </div>
+        <div class="field">
+          <label for="maker">メーカー名<span class="req">必須</span></label>
+          <input type="text" id="maker" name="maker" list="dl-maker" required>
+        </div>
+        <div class="field">
+          <label for="model">型番<span class="req">必須</span></label>
+          <input type="text" id="model" name="model" list="dl-model" required>
+        </div>
+        <div class="field full">
+          <label for="name">機器名</label>
+          <input type="text" id="name" name="name" list="dl-name" placeholder="例：スイッチ、リレー">
+          <p class="hint" id="stock-hint" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="qty">使用個数<span class="req">必須</span></label>
+          <input type="number" id="qty" name="qty" min="1" step="1" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="person">入力者<span class="req">必須</span></label>
+          <input type="text" id="person" name="person" list="dl-person" required>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-lg btn-out">出庫を登録</button>
+        <a class="btn btn-ghost" href="index.html">在庫一覧へ</a>
+      </div>
+      <datalist id="dl-customer"></datalist>
+      <datalist id="dl-maker"></datalist>
+      <datalist id="dl-model"></datalist>
+      <datalist id="dl-name"></datalist>
+      <datalist id="dl-person"></datalist>
     </form>
+  </main>
 </body>
 </html>

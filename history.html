@@ -1,63 +1,60 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>入出庫履歴</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入出庫履歴 | Smart Stock</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
-<body>
-    <header>
-        <div class="header-content">
-            <div class="logo"><a href="index.html">Smart Stock</a>
-                <div class="logo-underline"></div>
-            </div>
-        </div>
-        <nav class="header-btn">
-            <a href="add.html">入庫</a>
-            <a href="use.html">出庫</a>
-            <a href="history.html">履歴</a>
-        </nav>
-    </header>
+<body data-page="history">
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">S</span>Smart Stock</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="index.html" data-page="index">在庫一覧</a>
+        <a href="add.html" data-page="add">入庫</a>
+        <a href="use.html" data-page="use">出庫</a>
+        <a href="history.html" data-page="history">履歴</a>
+      </nav>
+    </div>
+  </header>
 
-    <h1>出庫履歴</h1>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>入出庫履歴</h1>
+        <p class="lead">新しい順に表示しています。間違えた記録は削除できます。</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="csv">CSVで保存</button>
+    </div>
 
-    <!-- 検索フォーム -->
-    <form method="GET" action="history.html">
-        <label for="customer_name">使用客先名:</label>
-        <input type="text" id="customer_name" name="customer_name">
-
-        <label for="equipment_name">使用機器名:</label>
-        <input type="text" id="equipment_name" name="equipment_name">
-
-        <button type="submit">検索</button>
-    </form>
-
-    <table>
-        <thead>
+    <section class="card">
+      <div class="toolbar">
+        <div class="grow"><input type="search" id="q" placeholder="客先・メーカー・型番・機器名・入力者で検索" aria-label="検索"></div>
+        <select id="type" aria-label="区分">
+          <option value="all">入庫・出庫</option>
+          <option value="in">入庫のみ</option>
+          <option value="out">出庫のみ</option>
+        </select>
+        <input type="date" id="from" aria-label="開始日">
+        <input type="date" id="to" aria-label="終了日">
+        <button type="button" class="btn btn-sm btn-ghost" id="clear">条件をクリア</button>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="responsive">
+          <thead>
             <tr>
-                <th>出庫日付</th>
-                <th>使用客先名</th>
-                <th>使用機器名</th>
-                <th>使用個数</th>
-                <th>メーカー名</th>
-                <th>型番名</th>
-                <th>入力者</th>
+              <th>日付</th><th>区分</th><th>客先</th><th>メーカー</th><th>型番</th><th>機器名</th>
+              <th class="num">個数</th><th>入力者</th><th></th>
             </tr>
-        </thead>
-        <tbody>
-            <!-- 以下はサンプルデータです。実際にはサーバーサイドで生成する必要があります -->
-            <tr>
-                <td>2024-08-20</td>
-                <td>サンプル客先</td>
-                <td>サンプル機器</td>
-                <td>10</td>
-                <td>サンプルメーカー</td>
-                <td>モデル123</td>
-                <td>サンプル入力者</td>
-            </tr>
-            <!-- 他のレコードもここに追加します -->
-        </tbody>
-    </table>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="history-empty" hidden>条件に合う記録がありません。</p>
+    </section>
+  </main>
 </body>
 </html>

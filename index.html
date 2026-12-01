@@ -1,96 +1,66 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>在庫管理システム - 在庫一覧</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在庫一覧 | Smart Stock</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
-<body>
-    <header>
-        <div class="header-content">
-            <div class="logo"><a href="index.html">Smart Stock</a>
-                <div class="logo-underline"></div>
-            </div>
-        </div>
-        <nav class="header-btn">
-            <a href="add.html">入庫</a>
-            <a href="use.html">出庫</a>
-            <a href="history.html">履歴</a>
-        </nav>
-    </header>
+<body data-page="index">
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">S</span>Smart Stock</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="index.html" data-page="index">在庫一覧</a>
+        <a href="add.html" data-page="add">入庫</a>
+        <a href="use.html" data-page="use">出庫</a>
+        <a href="history.html" data-page="history">履歴</a>
+      </nav>
+    </div>
+  </header>
 
-    <main>
+  <main>
+    <div class="page-head">
+      <div>
         <h1>在庫一覧</h1>
+        <p class="lead">入庫・出庫の記録から在庫数を自動で計算しています。</p>
+      </div>
+      <div class="form-actions" style="margin:0">
+        <a class="btn" href="add.html">＋ 入庫する</a>
+        <a class="btn btn-out" href="use.html">− 出庫する</a>
+      </div>
+    </div>
 
-        <!-- 検索フォーム -->
-        <form action="inventory-list.html" method="GET">
-            <label for="search_id">ID:</label>
-            <input type="text" id="search_id" name="search_id">
+    <section class="stats" aria-label="在庫の概要">
+      <div class="card stat"><div class="stat-label">品目数</div><div class="stat-value" id="sum-items">0</div></div>
+      <div class="card stat"><div class="stat-label">在庫の合計数</div><div class="stat-value" id="sum-qty">0</div></div>
+      <div class="card stat is-low"><div class="stat-label">残りわずか（3個以下）</div><div class="stat-value" id="sum-low">0</div></div>
+      <div class="card stat is-out"><div class="stat-label">在庫切れ</div><div class="stat-value" id="sum-out">0</div></div>
+    </section>
 
-            <label for="search_date">日付:</label>
-            <input type="date" id="search_date" name="search_date">
-
-            <label for="search_customer_name">客先名:</label>
-            <input type="text" id="search_customer_name" name="search_customer_name">
-
-            <label for="search_manufacture_name">メーカー名:</label>
-            <input type="text" id="search_manufacture_name" name="search_manufacture_name">
-
-            <label for="search_model_number">型番名:</label>
-            <input type="text" id="search_model_number" name="search_model_number">
-
-            <label for="search_equipment_name">機器名:</label>
-            <input type="text" id="search_equipment_name" name="search_equipment_name">
-
-            <label for="search_quantity">個数:</label>
-            <input type="number" id="search_quantity" name="search_quantity">
-
-            <label for="search_entered_person">入力者:</label>
-            <input type="text" id="search_entered_person" name="search_entered_person">
-
-            <button type="submit" class="btn_05">検索</button>
-        </form>
-
-        <!-- 在庫一覧テーブル -->
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>日付</th>
-                    <th>客先名</th>
-                    <th>メーカー名</th>
-                    <th>型番名</th>
-                    <th>機器名</th>
-                    <th>個数</th>
-                    <th>入力者</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- 以下はサンプルデータです。実際にはサーバーサイドで生成する必要があります -->
-                <tr>
-                    <td>1</td>
-                    <td>2024-08-20</td>
-                    <td>サンプル客先</td>
-                    <td>サンプルメーカー</td>
-                    <td>モデル123</td>
-                    <td>サンプル機器</td>
-                    <td>100</td>
-                    <td>サンプル入力者</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>2024-08-21</td>
-                    <td>別の客先</td>
-                    <td>別のメーカー</td>
-                    <td>モデル456</td>
-                    <td>別の機器</td>
-                    <td>200</td>
-                    <td>別の入力者</td>
-                </tr>
-                <!-- 他の在庫情報もここに追加します -->
-            </tbody>
+    <section class="card">
+      <div class="toolbar">
+        <div class="grow"><input type="search" id="q" placeholder="メーカー・型番・機器名で検索" aria-label="検索"></div>
+        <select id="filter" aria-label="在庫の状態で絞り込み">
+          <option value="all">すべて</option>
+          <option value="low">残りわずか</option>
+          <option value="out">在庫切れ</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="responsive">
+          <thead>
+            <tr>
+              <th>メーカー</th><th>型番</th><th>機器名</th>
+              <th class="num">在庫数</th><th class="num">入庫 / 出庫</th><th>最終更新</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="stock-body"></tbody>
         </table>
-    </main>
+      </div>
+      <p class="empty" id="stock-empty" hidden></p>
+    </section>
+  </main>
 </body>
 </html>
